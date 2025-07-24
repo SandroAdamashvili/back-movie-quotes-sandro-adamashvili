@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Carbon\Carbon;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\URL;
@@ -48,7 +49,24 @@ class AppServiceProvider extends ServiceProvider
                 ->view('mail', [
                     'user' => $notifiable->name,
                     'url'  => $customUrl,
-                    'text' => "You're almost there! To complete your sign up, please verify your email address.",
+                    'text' => "Thanks for joining Movie quotes! We really appreciate it. Please click the button below to verify your
+            account:",
+                ]);
+        });
+
+        ResetPassword::createUrlUsing(function ($user, string $token) {
+            return config('app.frontend_url') . '/reset-password?token=' . $token . '&email=' . urlencode($user->email);
+        });
+
+        ResetPassword::toMailUsing(function ($notifiable, string $token) {
+            $url = config('app.frontend_url') . '/reset-password?token=' . $token . '&email=' . urlencode($notifiable->email);
+
+            return (new MailMessage)
+                ->view('mail', [
+                    'user' => $notifiable->name,
+                    'url'  => $url,
+                    'text' => "You're almost there! To reset your password, Please click the button below to verify your
+            account:",
                 ]);
         });
     }

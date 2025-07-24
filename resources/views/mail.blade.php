@@ -47,8 +47,7 @@
             Hola {{ $user }},
         </p>
         <p style="margin: 0; text-align: left; margin-bottom: 32px">
-            Thanks for joining Movie quotes! We really appreciate it. Please click the button below to verify your
-            account:
+            {{ $text }}
         </p>
         <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 40px;">
             <tr>
