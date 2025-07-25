@@ -4,8 +4,8 @@ use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ResetPasswordController;
 use App\Http\Controllers\SessionController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\VerifyEmailController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['guest'])->group(function () {
@@ -14,12 +14,12 @@ Route::middleware(['guest'])->group(function () {
 
     Route::post('/forgot-password', [ResetPasswordController::class, 'sendResetLink']);
     Route::post('/reset-password', [ResetPasswordController::class, 'resetPassword']);
+
+    Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect']);
 });
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::get('/user', function (Request $request) {
-        return $request->user();
-    });
+    Route::get('/user', UserController::class);
     Route::post('/logout', [SessionController::class, 'logout']);
     Route::post('/email/resend', [VerifyEmailController::class, 'resend'])->name('verification.send');
 });
@@ -27,5 +27,3 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::get('/email/verify/{id}/{hash}', [VerifyEmailController::class, 'verify'])
     ->middleware(['auth:sanctum', 'signed'])
     ->name('verification.verify');
-
-Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect']);

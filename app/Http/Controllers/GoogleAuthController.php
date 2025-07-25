@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Laravel\Socialite\Contracts\User as GoogleUser;
 use Laravel\Socialite\Facades\Socialite;
 
 class GoogleAuthController extends Controller
@@ -21,7 +22,35 @@ class GoogleAuthController extends Controller
     {
         $googleUser = Socialite::driver('google')->stateless()->user();
 
-        $existingUser = User::where('email', $googleUser->getEmail())->first();
+        $redirect = $this->checkEmailConflict($googleUser->getEmail());
+        if ($redirect) {
+            return $redirect;
+        }
+
+        $user = $this->createOrUpdateUser($googleUser);
+
+        Auth::login($user);
+
+        return redirect(config('app.frontend_url') . '/dashboard');
+    }
+
+    private function createOrUpdateUser(GoogleUser $googleUser): User
+    {
+        return User::updateOrCreate(
+            ['email' => $googleUser->getEmail()],
+            [
+                'name'              => $googleUser->getName(),
+                'google_id'         => $googleUser->getId(),
+                'email_verified_at' => now(),
+                'password'          => null,
+                'avatar'            => $googleUser->getAvatar(),
+            ]
+        );
+    }
+
+    private function checkEmailConflict(string $email)
+    {
+        $existingUser = User::where('email', $email)->first();
 
         if ($existingUser) {
             if (is_null($existingUser->google_id) && ! is_null($existingUser->password)) {
@@ -29,18 +58,6 @@ class GoogleAuthController extends Controller
             }
         }
 
-        $user = User::updateOrCreate([
-            'email' => $googleUser->getEmail(),
-        ], [
-            'name'              => $googleUser->getName(),
-            'google_id'         => $googleUser->getId(),
-            'email_verified_at' => now(),
-            'password'          => null,
-            'avatar'            => $googleUser->getAvatar(),
-        ]);
-
-        Auth::login($user);
-
-        return redirect(config('app.frontend_url') . '/dashboard');
+        return null;
     }
 }

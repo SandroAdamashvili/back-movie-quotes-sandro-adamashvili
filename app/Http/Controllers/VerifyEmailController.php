@@ -11,23 +11,34 @@ class VerifyEmailController extends Controller
     {
         $user = $request->user();
 
-        if ($user->hasVerifiedEmail()) {
-            return response()->json([
-                'message' => 'Email is already verified.',
-            ], 409);
+        if ($response = $this->checkIfAlreadyVerified($user)) {
+            return $response;
         }
 
         $request->fulfill();
+
+        return response()->json(['message' => 'Email verified successfully.']);
     }
 
     public function resend(Request $request)
     {
-        if ($request->user()->hasVerifiedEmail()) {
+        $user = $request->user();
+
+        if ($response = $this->checkIfAlreadyVerified($user)) {
+            return $response;
+        }
+
+        $user->sendEmailVerificationNotification();
+
+        return response()->json(['message' => 'Verification link sent.']);
+    }
+
+    private function checkIfAlreadyVerified($user)
+    {
+        if ($user->hasVerifiedEmail()) {
             return response()->json(['message' => 'Email already verified.'], 409);
         }
 
-        $request->user()->sendEmailVerificationNotification();
-
-        return response()->json(['message' => 'Verification link sent.']);
+        return null;
     }
 }

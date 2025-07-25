@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ResetPasswordRequest;
+use App\Http\Requests\SendResetLinkRequest;
 use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
@@ -13,16 +13,11 @@ use Illuminate\Validation\ValidationException;
 
 class ResetPasswordController extends Controller
 {
-    public function sendResetLink(Request $request)
+    public function sendResetLink(SendResetLinkRequest $request)
     {
-        $request->validate(['email' => ['required', 'email']]);
-
         $user = User::where('email', $request->email)->first();
-        if (! $user) {
-            throw ValidationException::withMessages([
-                'email' => "user with this email doesn't exist.",
-            ]);
-        }
+
+        $this->validateEmailInput($user);
 
         $status = Password::sendResetLink($request->only('email'));
 
@@ -60,5 +55,20 @@ class ResetPasswordController extends Controller
         return $status === Password::PasswordReset
             ? response()->json(['message' => 'Password reset successfull!'])
             : response()->json(['message' => __($status)], 422);
+    }
+
+    private function validateEmailInput(?User $user): void
+    {
+        if (! $user) {
+            throw ValidationException::withMessages([
+                'email' => 'User with this email does not exist.',
+            ]);
+        }
+
+        if (! is_null($user->google_id)) {
+            throw ValidationException::withMessages([
+                'email' => 'You cannot reset the password for this email.',
+            ]);
+        }
     }
 }
