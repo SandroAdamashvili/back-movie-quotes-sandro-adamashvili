@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ResetPasswordController;
 use App\Http\Controllers\SessionController;
@@ -26,3 +27,5 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::get('/email/verify/{id}/{hash}', [VerifyEmailController::class, 'verify'])
     ->middleware(['auth:sanctum', 'signed'])
     ->name('verification.verify');
+
+Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect']);

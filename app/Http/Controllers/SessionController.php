@@ -9,7 +9,8 @@ use Illuminate\Validation\ValidationException;
 
 class SessionController extends Controller
 {
-    public function login(LoginRequest $request) {
+    public function login(LoginRequest $request)
+    {
         $credentials = $request->only('email', 'password');
         $remember = $request->boolean('remember');
 
@@ -23,11 +24,12 @@ class SessionController extends Controller
 
         return response()->json([
             'message' => 'Logged in successfully.',
-            'user' => Auth::user(),
+            'user'    => Auth::user(),
         ]);
     }
 
-    public function logout(Request $request) {
+    public function logout(Request $request)
+    {
         auth('web')->logout();
 
         $request->session()->invalidate();

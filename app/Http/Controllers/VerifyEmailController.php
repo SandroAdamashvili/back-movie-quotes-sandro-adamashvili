@@ -20,7 +20,8 @@ class VerifyEmailController extends Controller
         $request->fulfill();
     }
 
-    public function resend(Request $request) {
+    public function resend(Request $request)
+    {
         if ($request->user()->hasVerifiedEmail()) {
             return response()->json(['message' => 'Email already verified.'], 409);
         }

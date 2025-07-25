@@ -29,7 +29,7 @@ class AppServiceProvider extends ServiceProvider
                 'verification.verify',
                 Carbon::now()->addMinutes(120),
                 [
-                    'id' => $notifiable->getKey(),
+                    'id'   => $notifiable->getKey(),
                     'hash' => sha1($notifiable->getEmailForVerification()),
                 ]
             );
@@ -49,8 +49,8 @@ class AppServiceProvider extends ServiceProvider
                 ->view('mail', [
                     'user' => $notifiable->name,
                     'url'  => $customUrl,
-                    'text' => "Thanks for joining Movie quotes! We really appreciate it. Please click the button below to verify your
-            account:",
+                    'text' => 'Thanks for joining Movie quotes! We really appreciate it. Please click the button below to verify your
+            account:',
                 ]);
         });
 
