@@ -16,6 +16,7 @@ Route::middleware(['guest'])->group(function () {
     Route::post('/reset-password', [ResetPasswordController::class, 'resetPassword']);
 
     Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect']);
+    Route::post('/auth/google/callback', [GoogleAuthController::class, 'callback']);
 });
 
 Route::middleware('auth:sanctum')->group(function () {

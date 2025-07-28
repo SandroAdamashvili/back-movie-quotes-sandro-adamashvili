@@ -22,16 +22,20 @@ class GoogleAuthController extends Controller
     {
         $googleUser = Socialite::driver('google')->stateless()->user();
 
-        $redirect = $this->checkEmailConflict($googleUser->getEmail());
-        if ($redirect) {
-            return $redirect;
+        if ($this->checkEmailConflict($googleUser->getEmail())) {
+            return response()->json([
+                'message' => 'User with this email already exists',
+            ], 409);
         }
 
         $user = $this->createOrUpdateUser($googleUser);
 
         Auth::login($user);
 
-        return redirect(config('app.frontend_url') . '/dashboard');
+        return response()->json([
+            'message' => 'Login successful',
+            'user'    => $user,
+        ]);
     }
 
     private function createOrUpdateUser(GoogleUser $googleUser): User
@@ -48,16 +52,10 @@ class GoogleAuthController extends Controller
         );
     }
 
-    private function checkEmailConflict(string $email)
+    private function checkEmailConflict(string $email): bool
     {
         $existingUser = User::where('email', $email)->first();
 
-        if ($existingUser) {
-            if (is_null($existingUser->google_id) && ! is_null($existingUser->password)) {
-                return redirect(config('app.frontend_url') . '/?error=email_exists');
-            }
-        }
-
-        return null;
+        return $existingUser && is_null($existingUser->google_id) && ! is_null($existingUser->password);
     }
 }
