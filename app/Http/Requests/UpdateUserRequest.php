@@ -22,9 +22,9 @@ class UpdateUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['nullable', 'string', 'min:3', 'max:15', 'lowercase'],
+            'name'     => ['nullable', 'string', 'min:3', 'max:15', 'lowercase'],
             'password' => ['nullable', 'min:8', 'max:15', 'confirmed'],
-            'avatar' => ['nullable', 'image', 'max:2048'],
+            'avatar'   => ['nullable', 'image', 'max:2048'],
         ];
     }
 }
