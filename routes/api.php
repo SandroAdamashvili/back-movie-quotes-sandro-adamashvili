@@ -20,9 +20,11 @@ Route::middleware(['guest'])->group(function () {
 });
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::get('/user', UserController::class);
+    Route::get('/user', [UserController::class, 'index']);
     Route::post('/logout', [SessionController::class, 'logout']);
     Route::post('/email/resend', [VerifyEmailController::class, 'resend'])->name('verification.send');
+
+    Route::patch('/profile', [UserController::class, 'update']);
 });
 
 Route::get('/email/verify/{id}/{hash}', [VerifyEmailController::class, 'verify'])
