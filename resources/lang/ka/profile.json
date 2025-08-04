@@ -1,0 +1,19 @@
+{
+    "my_profile": "ჩემი პროფილი",
+    "upload_photo": "ატვირთე ფოტო",
+    "edit": "შეცვლა",
+    "username": "სახელი",
+    "new_username": "ახალი სახელი",
+    "new_username_placeholder": "შეიყვანე ახალი სახელი",
+    "email": "ელფოსტის მისამართი",
+    "password": "პაროლი",
+    "new_password": "ახალი პაროლი",
+    "new_password_placeholder": "შეიყვანე ახალი პაროლი",
+    "confirm_password": "დაადასტურე პაროლი",
+    "confirm_password_placeholder": "გაიმეორე ახალი პაროლი",
+    "passwords_should_contain": "პაროლი უნდა შეიცავდეს",
+    "min_characters": "8 ან მეტ სიმბოლოს",
+    "max_characters": "15-ზე ნაკლებ პატარა ასოს",
+    "cancel": "გაუქმება",
+    "save_changes": "შენახვა"
+}
