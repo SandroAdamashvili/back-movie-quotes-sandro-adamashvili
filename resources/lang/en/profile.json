@@ -1,0 +1,19 @@
+{
+    "my_profile": "My profile",
+    "upload_photo": "Upload new photo",
+    "edit": "Edit",
+    "username": "Username",
+    "new_username": "New username",
+    "new_username_placeholder": "Enter new username",
+    "email": "Email",
+    "password": "Password",
+    "new_password": "New password",
+    "new_password_placeholder": "Enter new password",
+    "confirm_password": "Confirm password",
+    "confirm_password_placeholder": "Confirm new password",
+    "passwords_should_contain": "Passwords should contain",
+    "min_characters": "8 or more characters",
+    "max_characters": "lower than 15 lowercase character",
+    "cancel": "Cancel",
+    "save_changes": "Save changes"
+}

@@ -1,0 +1,121 @@
+{
+    "headline": "Find any quote in\nmillions of movie lines",
+    "get_started": "Get Started",
+    "quotes": {
+        "interstellar": "“You have to leave something\nbehind to go forward”",
+        "tenenbaums": "I think we're just gonna have\nto be secretly in love with each other\nand leave it at that",
+        "lotr": "“I see in your eyes the same\nfear that would take the\nheart of me....”"
+    },
+    "movies": {
+        "interstellar": "Interstellar, 2014",
+        "tenenbaums": "The Royal Tenenbaums, 2001",
+        "lotr": "The Lord of the Rings, 2003"
+    },
+    "signup": {
+        "title": "Create an account",
+        "paragraph": "Start your journey!",
+        "button": "Get started",
+        "google_btn": "Sign up with Google",
+        "footer": "Already have an account?",
+        "login": "Log in",
+        "name": {
+            "label": "Name",
+            "placeholder": "At least 3 & max.15 lower case characters"
+        },
+        "email": {
+            "label": "Email",
+            "placeholder": "Enter your email"
+        },
+        "password": {
+            "label": "Password",
+            "placeholder": "At least 8 & max.15 lower case characters"
+        },
+        "confirm_password": {
+            "label": "Confirm password",
+            "placeholder": "Confirm password"
+        }
+    },
+    "login": {
+        "title": "Log in to your account",
+        "paragraph": "Welcome back! Please enter your details.",
+        "remember_me": "Remember me",
+        "forgot_password": "Forgot password",
+        "button": "Sign in",
+        "google_btn": "Sign in with Google",
+        "footer": "Don't have an account?",
+        "signup": "Sign up",
+        "email": {
+            "label": "Email",
+            "placeholder": "Enter your email"
+        },
+        "password": {
+            "label": "Password",
+            "placeholder": "Password"
+        }
+    },
+    "email_sent": {
+        "title": "Thank you!",
+        "paragraph": "Please check your email and follow the instructions to activate your account.",
+        "button": "Go to my email"
+    },
+    "verification_success": {
+        "title": "Thank you!",
+        "paragraph": "Your account has been activated.",
+        "button": "Log in"
+    },
+    "verification_expired": {
+        "title": "Link expired!",
+        "paragraph": "Login link has expired, because you haven't used it",
+        "button": "Request another link"
+    },
+    "verification_failed": {
+        "title": "Something went wrong!",
+        "paragraph": "Your email is already verified or there is some other problem, please log in and try again.",
+        "button": "Log in"
+    },
+    "forgot_password": {
+        "title": "Forgot password?",
+        "paragraph": "Enter the email and we'll send an email with instructions to reset your password",
+        "button": "Send instructions",
+        "footer": "Back to log in",
+        "email": {
+            "label": "Email",
+            "placeholder": "Enter your email"
+        }
+    },
+    "reset_password": {
+        "title": "Create new password",
+        "paragraph": "Your new password must be different from previously used passwords",
+        "button": "Reset password",
+        "footer": "Back to log in",
+        "password": {
+            "label": "Password",
+            "placeholder": "At least 8 & max.15 lower case characters"
+        },
+        "confirm_password": {
+            "label": "Confirm password",
+            "placeholder": "Confirm password"
+        }
+    },
+    "password_recover_email": {
+        "title": "Check your email",
+        "paragraph": "We have sent password recover instructions to your email",
+        "button": "Go to my email",
+        "footer": "Skip, I'll confirm later"
+    },
+    "password_reset_success": {
+        "title": "Success!",
+        "paragraph": "Your password changed successfully",
+        "button": "Log in"
+    },
+    "password_reset_failed": {
+        "title": "Something went wrong!",
+        "paragraph": "This password reset link is already used or there is some other problem. Please try again.",
+        "button": "Go to forgot password"
+    },
+    "account_exists": {
+        "title": "Something went wrong!",
+        "paragraph": "User with this email already exists, please log in with the email from form.",
+        "button": "Log in"
+    }
+}
