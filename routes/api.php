@@ -29,6 +29,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::patch('/profile', [UserController::class, 'update']);
 
     Route::get('/movies', [MovieController::class, 'index']);
+    Route::post('/movies', [MovieController::class, 'store']);
+    Route::get('/genres', [MovieController::class, 'genres']);
 });
 
 Route::get('/email/verify/{id}/{hash}', [VerifyEmailController::class, 'verify'])

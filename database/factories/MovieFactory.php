@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Genre;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -24,7 +25,7 @@ class MovieFactory extends Factory
             ],
             'release_year' => $this->faker->year(),
             'poster'       => 'https://dummyimage.com/600x400/d134d1/ffffff.png&text=hi',
-            'genre'        => $this->faker->randomElement(['Action', 'Drama', 'Comedy', 'Sci-Fi']),
+            'genres'       => $this->faker->randomElements(Genre::values(), rand(1, 3)),
             'description'  => [
                 'en' => $this->faker->paragraph(),
                 'ka' => 'უმაგრესი ფილმია',

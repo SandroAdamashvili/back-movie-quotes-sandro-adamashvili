@@ -5,23 +5,29 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Translatable\HasTranslations;
 
-class Movie extends Model
+class Movie extends Model implements HasMedia
 {
-    use HasFactory, HasTranslations;
+    use HasFactory, HasTranslations, InteractsWithMedia;
 
     protected $fillable = [
         'user_id',
         'title',
         'release_year',
         'poster',
-        'genre',
+        'genres',
         'description',
         'director',
     ];
 
     public $translatable = ['title', 'description', 'director'];
+
+    protected $casts = [
+        'genres' => 'array',
+    ];
 
     public function user(): BelongsTo
     {

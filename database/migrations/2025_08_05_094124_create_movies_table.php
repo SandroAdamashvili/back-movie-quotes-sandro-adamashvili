@@ -15,7 +15,7 @@ return new class extends Migration
             $table->json('title');
             $table->year('release_year');
             $table->text('poster');
-            $table->string('genre');
+            $table->json('genres');
             $table->json('description');
             $table->json('director');
             $table->timestamps();
