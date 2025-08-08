@@ -8,6 +8,7 @@ use App\Http\Resources\MovieResource;
 use App\Models\Movie;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Auth;
 
 class MovieController extends Controller
 {
@@ -41,6 +42,53 @@ class MovieController extends Controller
             $movie->poster = $movie->getFirstMediaUrl('poster');
             $movie->save();
         }
+    }
+
+    public function show(Movie $movie, Request $request)
+    {
+        $locale = $request->header('X-Locale', 'en');
+        App::setLocale($locale);
+
+        return response()->json([
+            'movie' => new MovieResource($movie),
+        ]);
+    }
+
+    public function destroy(Movie $movie)
+    {
+        if ($movie->user_id !== Auth::user()->id) {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+
+        $movie->delete();
+    }
+
+    public function update(Movie $movie, StoreMovieRequest $request)
+    {
+        if ($movie->user_id !== Auth::id()) {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+
+        ray($request);
+
+        $validated = $request->validated();
+
+        $movie->update($validated);
+
+        if ($request->hasFile('poster')) {
+            $movie->clearMediaCollection('poster');
+            $movie->addMediaFromRequest('poster')->toMediaCollection('poster');
+
+            $movie->poster = $movie->getFirstMediaUrl('poster');
+            $movie->save();
+        }
+    }
+
+    public function getMovie(Movie $movie)
+    {
+        return response()->json([
+            'movie' => $movie,
+        ]);
     }
 
     public function genres()

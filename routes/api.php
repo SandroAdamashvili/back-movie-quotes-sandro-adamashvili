@@ -30,6 +30,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/movies', [MovieController::class, 'index']);
     Route::post('/movies', [MovieController::class, 'store']);
+    Route::get('/movies/{movie}', [MovieController::class, 'show']);
+    Route::get('/movies/{movie}/edit', [MovieController::class, 'getMovie']);
+    Route::patch('/movies/{movie}/edit', [MovieController::class, 'update']);
+    Route::delete('/movies/{movie}', [MovieController::class, 'destroy']);
     Route::get('/genres', [MovieController::class, 'genres']);
 });
 

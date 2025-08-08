@@ -16,10 +16,10 @@ class MovieResource extends JsonResource
     {
         return [
             'id'           => $this->id,
-            'title'        => $this->title,
-            'description'  => $this->description,
-            'genre'        => $this->genre,
-            'director'     => $this->director,
+            'title'        => $this->getTranslation('title', app()->getLocale()),
+            'description'  => $this->getTranslation('description', app()->getLocale()),
+            'director'     => $this->getTranslation('director', app()->getLocale()),
+            'genres'       => $this->genres,
             'poster'       => $this->poster,
             'release_year' => $this->release_year,
             'created_at'   => $this->created_at,
