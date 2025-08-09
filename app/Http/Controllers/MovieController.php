@@ -9,6 +9,8 @@ use App\Models\Movie;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
+use Spatie\QueryBuilder\AllowedFilter;
+use Spatie\QueryBuilder\QueryBuilder;
 
 class MovieController extends Controller
 {
@@ -17,7 +19,19 @@ class MovieController extends Controller
         $locale = $request->header('X-Locale', 'en');
         App::setLocale($locale);
 
-        $movies = $request->user()->movies()->get();
+        $movies = QueryBuilder::for(Movie::class)
+            ->where('user_id', $request->user()->id)
+            ->allowedFilters([
+                AllowedFilter::callback('title', function ($query, $value) use ($locale) {
+                    if ($value === '') {
+                        return;
+                    }
+
+                    $query->where("title->{$locale}", 'LIKE', '%' . $value . '%');
+                }),
+            ])
+            ->latest()
+            ->get();
 
         return response()->json([
             'movies'      => MovieResource::collection($movies),
