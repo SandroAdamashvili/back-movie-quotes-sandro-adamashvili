@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\MovieController;
+use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ResetPasswordController;
 use App\Http\Controllers\SessionController;
@@ -35,6 +36,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::patch('/movies/{movie}/edit', [MovieController::class, 'update']);
     Route::delete('/movies/{movie}', [MovieController::class, 'destroy']);
     Route::get('/genres', [MovieController::class, 'genres']);
+
+    Route::get('/quotes/{quote}', [QuoteController::class, 'show']);
+    Route::post('/quotes', [QuoteController::class, 'store']);
+    Route::patch('/quotes/{quote}/edit', [QuoteController::class, 'update']);
+    Route::delete('/quotes/{quote}', [QuoteController::class, 'destroy']);
+    Route::get('/quotes/{quote}/view', [QuoteController::class, 'viewQuote']);
 });
 
 Route::get('/email/verify/{id}/{hash}', [VerifyEmailController::class, 'verify'])

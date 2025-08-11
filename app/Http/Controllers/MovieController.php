@@ -64,10 +64,10 @@ class MovieController extends Controller
         $locale = $request->header('X-Locale', 'en');
         App::setLocale($locale);
 
-        $movie = Movie::with(['quotes' => fn($q) => $q->latest()])->findOrFail($movie->id);
+        $movie = Movie::with(['quotes' => fn ($q) => $q->latest()])->findOrFail($movie->id);
 
         return response()->json([
-            'movie' => new MovieResource($movie),
+            'movie'  => new MovieResource($movie),
             'quotes' => QuoteResource::collection($movie->quotes),
         ]);
     }
@@ -86,8 +86,6 @@ class MovieController extends Controller
         if ($movie->user_id !== Auth::id()) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
-
-        ray($request);
 
         $validated = $request->validated();
 

@@ -15,10 +15,10 @@ class QuoteResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
+            'id'       => $this->id,
             'movie_id' => $this->movie_id,
-            'text' => $this->getTranslation('text', app()->getLocale()),
-            'image' => $this->image,
+            'text'     => $this->getTranslation('text', app()->getLocale()),
+            'image'    => $this->image,
         ];
     }
 }

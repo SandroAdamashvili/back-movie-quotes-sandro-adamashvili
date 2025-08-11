@@ -2,12 +2,73 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\QuoteRequest;
 use App\Http\Resources\QuoteResource;
-use App\Models\Movie;
+use App\Models\Quote;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Auth;
 
 class QuoteController extends Controller
 {
-    
+    public function show(Quote $quote, Request $request)
+    {
+        $locale = $request->header('X-Locale', 'en');
+        App::setLocale($locale);
+
+        return response()->json([
+            'quote' => new QuoteResource($quote),
+        ]);
+    }
+
+    public function store(QuoteRequest $request)
+    {
+        $validated = $request->validated();
+
+        $quote = Quote::create($validated);
+
+        if ($request->hasFile('image')) {
+            $quote
+                ->addMediaFromRequest('image')
+                ->toMediaCollection('image');
+
+            $quote->image = $quote->getFirstMediaUrl('image');
+            $quote->save();
+        }
+    }
+
+    public function update(Quote $quote, QuoteRequest $request)
+    {
+        if ($quote->movie->user_id !== Auth::user()->id) {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+
+        $validated = $request->validated();
+
+        $quote->update($validated);
+
+        if ($request->hasFile('image')) {
+            $quote->clearMediaCollection('image');
+            $quote->addMediaFromRequest('image')->toMediaCollection('image');
+
+            $quote->image = $quote->getFirstMediaUrl('image');
+            $quote->save();
+        }
+    }
+
+    public function destroy(Quote $quote)
+    {
+        if ($quote->movie->user_id !== Auth::user()->id) {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+
+        $quote->delete();
+    }
+
+    public function viewQuote(Quote $quote)
+    {
+        return response()->json([
+            'quote' => $quote,
+        ]);
+    }
 }
