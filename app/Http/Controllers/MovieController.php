@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Genre;
 use App\Http\Requests\StoreMovieRequest;
 use App\Http\Resources\MovieResource;
+use App\Http\Resources\QuoteResource;
 use App\Models\Movie;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -63,8 +64,11 @@ class MovieController extends Controller
         $locale = $request->header('X-Locale', 'en');
         App::setLocale($locale);
 
+        $movie = Movie::with(['quotes' => fn($q) => $q->latest()])->findOrFail($movie->id);
+
         return response()->json([
             'movie' => new MovieResource($movie),
+            'quotes' => QuoteResource::collection($movie->quotes),
         ]);
     }
 
