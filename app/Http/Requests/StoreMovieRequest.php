@@ -31,8 +31,8 @@ class StoreMovieRequest extends FormRequest
             'release_year' => ['required', 'integer', 'min:1888', 'max:' . now()->year],
 
             'description'    => ['required', 'array'],
-            'description.en' => ['required', 'string'],
-            'description.ka' => ['required', 'string'],
+            'description.en' => ['required', 'string', 'max:1000'],
+            'description.ka' => ['required', 'string', 'max:1000'],
 
             'director'    => ['required', 'array'],
             'director.en' => ['required', 'string', 'max:255'],
