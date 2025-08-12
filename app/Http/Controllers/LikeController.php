@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Like;
+use App\Models\Quote;
+use Illuminate\Support\Facades\Auth;
+
+class LikeController extends Controller
+{
+    public function toggle(Quote $quote)
+    {
+        $user = Auth::user();
+
+        $like = Like::where('quote_id', $quote->id)
+            ->where('user_id', $user->id)
+            ->first();
+
+        if ($like) {
+            $like->delete();
+        } else {
+            $newLike = Like::create([
+                'quote_id' => $quote->id,
+                'user_id'  => $user->id,
+            ]);
+        }
+    }
+}

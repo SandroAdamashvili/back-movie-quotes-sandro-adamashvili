@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\GoogleAuthController;
+use App\Http\Controllers\LikeController;
 use App\Http\Controllers\MovieController;
 use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\RegisterController;
@@ -42,6 +44,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::patch('/quotes/{quote}/edit', [QuoteController::class, 'update']);
     Route::delete('/quotes/{quote}', [QuoteController::class, 'destroy']);
     Route::get('/quotes/{quote}/view', [QuoteController::class, 'viewQuote']);
+
+    Route::post('/quotes/{quote}/comments', [CommentController::class, 'store']);
+    Route::post('/quotes/{quote}/likes', [LikeController::class, 'toggle']);
 });
 
 Route::get('/email/verify/{id}/{hash}', [VerifyEmailController::class, 'verify'])

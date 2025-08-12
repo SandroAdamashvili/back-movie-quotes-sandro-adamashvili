@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Auth;
 
 class QuoteResource extends JsonResource
 {
@@ -15,10 +16,22 @@ class QuoteResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'       => $this->id,
-            'movie_id' => $this->movie_id,
-            'text'     => $this->getTranslation('text', app()->getLocale()),
-            'image'    => $this->image,
+            'id'             => $this->id,
+            'movie_id'       => $this->movie_id,
+            'text'           => $this->getTranslation('text', app()->getLocale()),
+            'image'          => $this->image,
+            'likes_count'    => $this->likes()->count(),
+            'comments_count' => $this->comments()->count(),
+            'has_liked'      => $this->isLikedByCurrentUser(),
         ];
+    }
+
+    protected function isLikedByCurrentUser()
+    {
+        if (Auth::check()) {
+            return $this->likes->contains('user_id', Auth::id());
+        }
+
+        return false;
     }
 }

@@ -68,7 +68,21 @@ class QuoteController extends Controller
     public function viewQuote(Quote $quote)
     {
         return response()->json([
-            'quote' => $quote,
+            'quote' => array_merge($quote->toArray(), [
+                'likes_count'    => $quote->likes()->count(),
+                'comments_count' => $quote->comments()->count(),
+                'has_liked'      => $this->isLikedByCurrentUser($quote),
+                'comments'       => $quote->comments()->with('user')->latest()->get(),
+            ]),
         ]);
+    }
+
+    protected function isLikedByCurrentUser(Quote $quote)
+    {
+        if (Auth::check()) {
+            return $quote->likes->contains('user_id', Auth::id());
+        }
+
+        return false;
     }
 }
