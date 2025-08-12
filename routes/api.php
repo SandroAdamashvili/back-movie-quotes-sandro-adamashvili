@@ -1,6 +1,10 @@
 <?php
 
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\GoogleAuthController;
+use App\Http\Controllers\LikeController;
+use App\Http\Controllers\MovieController;
+use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ResetPasswordController;
 use App\Http\Controllers\SessionController;
@@ -26,6 +30,23 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/email/resend', [VerifyEmailController::class, 'resend'])->name('verification.send');
 
     Route::patch('/profile', [UserController::class, 'update']);
+
+    Route::get('/movies', [MovieController::class, 'index']);
+    Route::post('/movies', [MovieController::class, 'store']);
+    Route::get('/movies/{movie}', [MovieController::class, 'show']);
+    Route::get('/movies/{movie}/edit', [MovieController::class, 'getMovie']);
+    Route::patch('/movies/{movie}/edit', [MovieController::class, 'update']);
+    Route::delete('/movies/{movie}', [MovieController::class, 'destroy']);
+    Route::get('/genres', [MovieController::class, 'genres']);
+
+    Route::get('/quotes/{quote}', [QuoteController::class, 'show']);
+    Route::post('/quotes', [QuoteController::class, 'store']);
+    Route::patch('/quotes/{quote}/edit', [QuoteController::class, 'update']);
+    Route::delete('/quotes/{quote}', [QuoteController::class, 'destroy']);
+    Route::get('/quotes/{quote}/view', [QuoteController::class, 'viewQuote']);
+
+    Route::post('/quotes/{quote}/comments', [CommentController::class, 'store']);
+    Route::post('/quotes/{quote}/likes', [LikeController::class, 'toggle']);
 });
 
 Route::get('/email/verify/{id}/{hash}', [VerifyEmailController::class, 'verify'])
