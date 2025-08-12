@@ -20,18 +20,17 @@ class QuoteResource extends JsonResource
             'movie_id'       => $this->movie_id,
             'text'           => $this->getTranslation('text', app()->getLocale()),
             'image'          => $this->image,
-            'likes_count'    => $this->likes()->count(),
-            'comments_count' => $this->comments()->count(),
+            'likes_count'    => $this->likes_count,
+            'comments_count' => $this->comments_count,
             'has_liked'      => $this->isLikedByCurrentUser(),
         ];
     }
 
-    protected function isLikedByCurrentUser()
+    protected function isLikedByCurrentUser(): bool
     {
-        if (Auth::check()) {
-            return $this->likes->contains('user_id', Auth::id());
-        }
-
-        return false;
+        return Auth::check() &&
+            $this->likes()
+                ->where('user_id', Auth::id())
+                ->exists();
     }
 }

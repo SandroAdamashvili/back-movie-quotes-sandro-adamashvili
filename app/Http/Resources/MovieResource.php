@@ -23,7 +23,7 @@ class MovieResource extends JsonResource
             'poster'       => $this->poster,
             'release_year' => $this->release_year,
             'created_at'   => $this->created_at,
-            'quotes_count' => $this->quotes()->count(),
+            'quotes_count' => $this->quotes_count,
         ];
     }
 }

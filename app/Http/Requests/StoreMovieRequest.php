@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Genre;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 
 class StoreMovieRequest extends FormRequest
@@ -13,7 +14,9 @@ class StoreMovieRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        $movie = $this->route('movie');
+
+        return $movie && $movie->user_id === Auth::id();
     }
 
     /**

@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
 
 class QuoteRequest extends FormRequest
 {
@@ -11,7 +12,9 @@ class QuoteRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        $quote = $this->route('quote');
+
+        return $quote && $quote->movie->user_id === Auth::id();
     }
 
     /**

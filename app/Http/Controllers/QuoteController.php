@@ -16,6 +16,8 @@ class QuoteController extends Controller
         $locale = $request->header('X-Locale', 'en');
         App::setLocale($locale);
 
+        $quote->loadCount(['likes', 'comments']);
+
         return response()->json([
             'quote' => new QuoteResource($quote),
         ]);
@@ -39,10 +41,6 @@ class QuoteController extends Controller
 
     public function update(Quote $quote, QuoteRequest $request)
     {
-        if ($quote->movie->user_id !== Auth::user()->id) {
-            return response()->json(['message' => 'Unauthorized'], 403);
-        }
-
         $validated = $request->validated();
 
         $quote->update($validated);
@@ -77,12 +75,11 @@ class QuoteController extends Controller
         ]);
     }
 
-    protected function isLikedByCurrentUser(Quote $quote)
+    protected function isLikedByCurrentUser(Quote $quote): bool
     {
-        if (Auth::check()) {
-            return $quote->likes->contains('user_id', Auth::id());
-        }
-
-        return false;
+        return Auth::check() &&
+            $quote->likes()
+                ->where('user_id', Auth::id())
+                ->exists();
     }
 }

@@ -31,6 +31,7 @@ class MovieController extends Controller
                     $query->where("title->{$locale}", 'LIKE', '%' . $value . '%');
                 }),
             ])
+            ->withCount('quotes')
             ->latest()
             ->get();
 
@@ -64,7 +65,8 @@ class MovieController extends Controller
         $locale = $request->header('X-Locale', 'en');
         App::setLocale($locale);
 
-        $movie = Movie::with(['quotes' => fn ($q) => $q->latest()])->findOrFail($movie->id);
+        $movie = Movie::with(['quotes' => fn ($q) => $q->latest()->withCount(['likes', 'comments'])])
+            ->findOrFail($movie->id);
 
         return response()->json([
             'movie'  => new MovieResource($movie),
@@ -83,10 +85,6 @@ class MovieController extends Controller
 
     public function update(Movie $movie, StoreMovieRequest $request)
     {
-        if ($movie->user_id !== Auth::id()) {
-            return response()->json(['message' => 'Unauthorized'], 403);
-        }
-
         $validated = $request->validated();
 
         $movie->update($validated);
