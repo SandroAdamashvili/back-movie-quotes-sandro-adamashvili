@@ -39,6 +39,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/movies/{movie}', [MovieController::class, 'destroy']);
     Route::get('/genres', [MovieController::class, 'genres']);
 
+    Route::get('/quotes', [QuoteController::class, 'index']);
     Route::get('/quotes/{quote}', [QuoteController::class, 'show']);
     Route::post('/quotes', [QuoteController::class, 'store']);
     Route::patch('/quotes/{quote}/edit', [QuoteController::class, 'update']);

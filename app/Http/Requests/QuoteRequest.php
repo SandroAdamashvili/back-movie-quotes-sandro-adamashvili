@@ -12,6 +12,10 @@ class QuoteRequest extends FormRequest
      */
     public function authorize(): bool
     {
+        if ($this->isMethod('post')) {
+            return Auth::check();
+        }
+
         $quote = $this->route('quote');
 
         return $quote && $quote->movie->user_id === Auth::id();
