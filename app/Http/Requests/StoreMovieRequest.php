@@ -14,6 +14,10 @@ class StoreMovieRequest extends FormRequest
      */
     public function authorize(): bool
     {
+        if ($this->isMethod('post')) {
+            return true;
+        }
+
         $movie = $this->route('movie');
 
         return $movie && $movie->user_id === Auth::id();

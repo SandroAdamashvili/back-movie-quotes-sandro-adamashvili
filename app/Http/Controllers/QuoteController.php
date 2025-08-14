@@ -2,25 +2,28 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Filters\QuoteSearchFilter;
 use App\Http\Requests\QuoteRequest;
-use App\Http\Resources\QuoteResource;
+use App\Http\Resources\GetQuotesResource;
 use App\Models\Quote;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
+use Spatie\QueryBuilder\AllowedFilter;
+use Spatie\QueryBuilder\QueryBuilder;
 
 class QuoteController extends Controller
 {
-    public function show(Quote $quote, Request $request)
+    public function index()
     {
-        $locale = $request->header('X-Locale', 'en');
-        App::setLocale($locale);
+        $quotes = QueryBuilder::for(Quote::class)
+            ->with(['movie.user', 'comments.user', 'likes'])
+            ->withCount(['likes', 'comments'])
+            ->allowedFilters([
+                AllowedFilter::custom('search', new QuoteSearchFilter),
+            ])
+            ->latest()
+            ->paginate(5);
 
-        $quote->loadCount(['likes', 'comments']);
-
-        return response()->json([
-            'quote' => new QuoteResource($quote),
-        ]);
+        return GetQuotesResource::collection($quotes);
     }
 
     public function store(QuoteRequest $request)
@@ -65,21 +68,20 @@ class QuoteController extends Controller
 
     public function viewQuote(Quote $quote)
     {
+        $quote->load(['likes', 'comments.user']);
+
         return response()->json([
             'quote' => array_merge($quote->toArray(), [
-                'likes_count'    => $quote->likes()->count(),
-                'comments_count' => $quote->comments()->count(),
+                'likes_count'    => $quote->likes->count(),
+                'comments_count' => $quote->comments->count(),
                 'has_liked'      => $this->isLikedByCurrentUser($quote),
-                'comments'       => $quote->comments()->with('user')->latest()->get(),
+                'comments'       => $quote->comments,
             ]),
         ]);
     }
 
     protected function isLikedByCurrentUser(Quote $quote): bool
     {
-        return Auth::check() &&
-            $quote->likes()
-                ->where('user_id', Auth::id())
-                ->exists();
+        return $quote->likes->contains('user_id', Auth::id());
     }
 }
