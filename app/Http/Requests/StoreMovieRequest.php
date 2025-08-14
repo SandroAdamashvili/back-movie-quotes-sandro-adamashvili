@@ -15,7 +15,7 @@ class StoreMovieRequest extends FormRequest
     public function authorize(): bool
     {
         if ($this->isMethod('post')) {
-            return Auth::check();
+            return true;
         }
 
         $movie = $this->route('movie');

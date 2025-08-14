@@ -17,8 +17,7 @@ class MovieController extends Controller
 {
     public function index(Request $request)
     {
-        $locale = $request->header('X-Locale', 'en');
-        App::setLocale($locale);
+        $locale = App::getLocale();
 
         $movies = QueryBuilder::for(Movie::class)
             ->where('user_id', $request->user()->id)
@@ -62,10 +61,7 @@ class MovieController extends Controller
 
     public function show(Movie $movie, Request $request)
     {
-        $locale = $request->header('X-Locale', 'en');
-        App::setLocale($locale);
-
-        $movie = Movie::with(['quotes' => fn ($q) => $q->latest()->withCount(['likes', 'comments'])])
+        $movie = Movie::with(['quotes' => fn ($q) => $q->with(['likes'])->latest()->withCount(['likes', 'comments'])])
             ->findOrFail($movie->id);
 
         return response()->json([

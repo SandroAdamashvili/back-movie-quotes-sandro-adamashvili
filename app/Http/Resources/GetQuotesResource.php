@@ -30,9 +30,6 @@ class GetQuotesResource extends JsonResource
 
     protected function isLikedByCurrentUser(): bool
     {
-        return Auth::check() &&
-            $this->likes()
-                ->where('user_id', Auth::id())
-                ->exists();
+        return $this->likes->contains('user_id', Auth::id());
     }
 }

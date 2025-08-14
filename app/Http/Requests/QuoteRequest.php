@@ -13,7 +13,7 @@ class QuoteRequest extends FormRequest
     public function authorize(): bool
     {
         if ($this->isMethod('post')) {
-            return Auth::check();
+            return true;
         }
 
         $quote = $this->route('quote');

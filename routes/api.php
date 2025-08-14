@@ -11,6 +11,7 @@ use App\Http\Controllers\SessionController;
 use App\Http\Controllers\TranslationController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VerifyEmailController;
+use App\Http\Middleware\SetLocaleFromHeader;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['guest'])->group(function () {
@@ -31,16 +32,19 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::patch('/profile', [UserController::class, 'update']);
 
-    Route::get('/movies', [MovieController::class, 'index']);
     Route::post('/movies', [MovieController::class, 'store']);
-    Route::get('/movies/{movie}', [MovieController::class, 'show']);
     Route::get('/movies/{movie}/edit', [MovieController::class, 'getMovie']);
     Route::patch('/movies/{movie}/edit', [MovieController::class, 'update']);
     Route::delete('/movies/{movie}', [MovieController::class, 'destroy']);
     Route::get('/genres', [MovieController::class, 'genres']);
 
-    Route::get('/quotes', [QuoteController::class, 'index']);
-    Route::get('/quotes/{quote}', [QuoteController::class, 'show']);
+    Route::middleware(SetLocaleFromHeader::class)->group(function () {
+        Route::get('/movies', [MovieController::class, 'index']);
+        Route::get('/movies/{movie}', [MovieController::class, 'show']);
+
+        Route::get('/quotes', [QuoteController::class, 'index']);
+    });
+
     Route::post('/quotes', [QuoteController::class, 'store']);
     Route::patch('/quotes/{quote}/edit', [QuoteController::class, 'update']);
     Route::delete('/quotes/{quote}', [QuoteController::class, 'destroy']);
