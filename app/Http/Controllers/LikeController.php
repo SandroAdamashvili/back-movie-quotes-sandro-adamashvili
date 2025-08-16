@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\QuoteLiked;
 use App\Models\Like;
 use App\Models\Quote;
 use Illuminate\Support\Facades\Auth;
@@ -24,5 +25,8 @@ class LikeController extends Controller
                 'user_id'  => $user->id,
             ]);
         }
+
+        $quote = Quote::withCount('likes')->find($quote->id);
+        QuoteLiked::dispatch($quote, $quote->likes_count);
     }
 }
