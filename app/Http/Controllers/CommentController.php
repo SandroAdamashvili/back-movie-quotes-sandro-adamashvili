@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\QuoteCommented;
 use App\Http\Requests\CommentRequest;
 use App\Models\Comment;
 use App\Models\Quote;
@@ -17,6 +18,9 @@ class CommentController extends Controller
             'user_id'  => $request->user()->id,
             'text'     => $validated['text'],
         ]);
+
+        $quote = Quote::withCount('comments')->find($quote->id);
+        QuoteCommented::dispatch($quote, $quote->comments_count, $comment);
 
         return response()->json([
             'message' => 'Comment created successfully.',
