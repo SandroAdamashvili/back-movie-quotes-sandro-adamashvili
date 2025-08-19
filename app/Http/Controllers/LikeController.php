@@ -20,13 +20,15 @@ class LikeController extends Controller
         if ($like) {
             $like->delete();
         } else {
-            $newLike = Like::create([
+            Like::create([
                 'quote_id' => $quote->id,
                 'user_id'  => $user->id,
             ]);
+
+            $quote->notifyOwner($user, 'like');
         }
 
         $quote = Quote::withCount('likes')->find($quote->id);
-        QuoteLiked::dispatch($quote, $quote->likes_count);
+        QuoteLiked::dispatch($quote, $quote->likes_count, $user->id);
     }
 }

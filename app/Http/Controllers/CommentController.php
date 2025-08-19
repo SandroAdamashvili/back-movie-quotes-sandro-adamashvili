@@ -6,11 +6,14 @@ use App\Events\QuoteCommented;
 use App\Http\Requests\CommentRequest;
 use App\Models\Comment;
 use App\Models\Quote;
+use Illuminate\Support\Facades\Auth;
 
 class CommentController extends Controller
 {
     public function store(CommentRequest $request, Quote $quote)
     {
+        $user = Auth::user();
+
         $validated = $request->validated();
 
         $comment = Comment::create([
@@ -18,6 +21,8 @@ class CommentController extends Controller
             'user_id'  => $request->user()->id,
             'text'     => $validated['text'],
         ]);
+
+        $quote->notifyOwner($user, 'comment');
 
         $quote = Quote::withCount('comments')->find($quote->id);
         QuoteCommented::dispatch($quote, $quote->comments_count, $comment);

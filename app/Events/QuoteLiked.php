@@ -5,18 +5,18 @@ namespace App\Events;
 use App\Models\Quote;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
-use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
+use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class QuoteLiked implements ShouldBroadcastNow
+class QuoteLiked implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     /**
      * Create a new event instance.
      */
-    public function __construct(public Quote $quote, public int $likesCount) {}
+    public function __construct(public Quote $quote, public int $likesCount, public int $userId) {}
 
     /**
      * Get the channels the event should broadcast on.
@@ -34,6 +34,7 @@ class QuoteLiked implements ShouldBroadcastNow
     {
         return [
             'quote_id'    => $this->quote->id,
+            'user_id'     => $this->userId,
             'likes_count' => $this->likesCount,
         ];
     }
