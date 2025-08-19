@@ -24,7 +24,7 @@ class CommentController extends Controller
 
         $quote->notifyOwner($user, 'comment');
 
-        $quote = Quote::withCount('comments')->find($quote->id);
+        $quote->loadCount('comments')->find($quote->id);
         QuoteCommented::dispatch($quote, $quote->comments_count, $comment);
 
         return response()->json([

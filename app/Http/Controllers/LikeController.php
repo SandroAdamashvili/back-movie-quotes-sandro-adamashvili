@@ -28,7 +28,7 @@ class LikeController extends Controller
             $quote->notifyOwner($user, 'like');
         }
 
-        $quote = Quote::withCount('likes')->find($quote->id);
+        $quote->loadCount('likes')->find($quote->id);
         QuoteLiked::dispatch($quote, $quote->likes_count, $user->id);
     }
 }
