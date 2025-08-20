@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\QuoteLiked;
 use App\Models\Like;
 use App\Models\Quote;
 use Illuminate\Support\Facades\Auth;
@@ -19,10 +20,15 @@ class LikeController extends Controller
         if ($like) {
             $like->delete();
         } else {
-            $newLike = Like::create([
+            Like::create([
                 'quote_id' => $quote->id,
                 'user_id'  => $user->id,
             ]);
+
+            $quote->notifyOwner($user, 'like');
         }
+
+        $quote->loadCount('likes')->find($quote->id);
+        QuoteLiked::dispatch($quote, $quote->likes_count, $user->id);
     }
 }

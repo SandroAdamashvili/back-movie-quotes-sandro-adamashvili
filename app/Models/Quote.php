@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Events\QuoteNotification;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -35,5 +36,28 @@ class Quote extends Model implements HasMedia
     public function likes(): HasMany
     {
         return $this->hasMany(Like::class);
+    }
+
+    public function notifications(): HasMany
+    {
+        return $this->hasMany(Notification::class);
+    }
+
+    public function notifyOwner(User $actor, string $type)
+    {
+        if ($this->movie->user_id === $actor->id) {
+            return null;
+        }
+
+        $notification = Notification::create([
+            'user_id'  => $this->movie->user_id,
+            'quote_id' => $this->id,
+            'actor_id' => $actor->id,
+            'type'     => $type,
+        ]);
+
+        QuoteNotification::dispatch($notification);
+
+        return $notification;
     }
 }
