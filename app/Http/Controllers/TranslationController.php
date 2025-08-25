@@ -12,7 +12,7 @@ class TranslationController extends Controller
         }
 
         $path = resource_path("lang/{$locale}");
-        $filesToLoad = ['common', 'validations', 'landing', 'profile'];
+        $filesToLoad = ['common', 'validations', 'landing', 'profile', 'modals', 'movie-detail', 'movies', 'news-feed'];
 
         $messages = [];
 

@@ -4,5 +4,10 @@
     "logout": "Log Out",
     "edit_profile": "Edit your profile",
     "news_feed": "News feed",
-    "list_of_movies": "List of movies"
+    "list_of_movies": "List of movies",
+    "notifications": {
+        "notifications": "Notifications",
+        "like": "Reacted to your quote",
+        "comment": "Commented to your movie quote"
+    }
 }

@@ -1,0 +1,10 @@
+{
+    "director": "რეჟისორი",
+    "movie_description": "ფილმის აღწერა",
+    "quotes": "ციტატები",
+    "total": "სულ",
+    "add_quote": "დაამატე ციტატა",
+    "view_quote": "ციტატის ნახვა",
+    "edit": "შეცვლა",
+    "delete": "წაშლა"
+}
