@@ -1,0 +1,19 @@
+{
+    "add_movie": "ფილმის დამატება",
+    "drag_and_drop": "გადმოიტანე და ჩააგდე სურათი აქ ან",
+    "choose_file": "აირჩიე ფაილი",
+    "add_movie_btn": "ფილმის დამატება",
+    "upload_image": "ატვირთე ფოტო",
+    "edit_movie": "ფილმის შეცვლა",
+    "save_changes": "ცვლილებების შენახვა",
+    "replace_photo": "სურათის შეცვლა",
+    "add_quote": "ციტატის დამატება",
+    "director": "რეჟისორი",
+    "add_quote_btn": "ციტატის დამატება",
+    "edit_quote": "ციტატის შეცვლა",
+    "change_photo": "სურათის შეცვლა",
+    "delete": "წაშლა",
+    "view_quote": "ციტატა",
+    "write_comment": "დაწერე კომენტარი",
+    "choose_movie": "აირჩიე ფილმი"
+}

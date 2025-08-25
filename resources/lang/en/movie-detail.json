@@ -1,0 +1,10 @@
+{
+    "director": "Director",
+    "movie_description": "Movie description",
+    "quotes": "Quotes",
+    "total": "total",
+    "add_quote": "Add quote",
+    "view_quote": "View Quote",
+    "edit": "Edit",
+    "delete": "Delete"
+}
