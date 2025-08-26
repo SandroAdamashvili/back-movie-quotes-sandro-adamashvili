@@ -1,0 +1,48 @@
+<?php
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
+
+test('a user is registered', function () {
+    $this->withHeader('Origin', 'http://localhost:3000')->get('/sanctum/csrf-cookie');
+
+    $token = csrf_token();
+
+    $userData = [
+        'name'                  => 'sandro',
+        'email'                 => 'sandro.adamashvili1@gmail.com',
+        'password'              => 'password123',
+        'password_confirmation' => 'password123',
+    ];
+
+    $response = $this->withHeader('Origin', 'http://localhost:3000')
+        ->withHeader('X-CSRF-TOKEN', $token)
+        ->postJson('/api/signup', $userData);
+
+    $response->assertOk();
+
+    $this->assertDatabaseHas('users', [
+        'email' => 'sandro.adamashvili1@gmail.com',
+    ]);
+});
+
+test('a user is logged in', function () {
+    $user = User::factory()->create();
+
+    $userData = [
+        'email'    => $user->email,
+        'password' => 'password',
+    ];
+
+    $this->withHeader('Origin', 'http://localhost:3000')->get('/sanctum/csrf-cookie');
+    $token = csrf_token();
+
+    $response = $this->withHeader('Origin', 'http://localhost:3000')
+        ->withHeader('X-CSRF-TOKEN', $token)
+        ->postJson('/api/login', $userData);
+
+    $response->assertOk();
+    $this->assertAuthenticatedAs($user);
+});
