@@ -16,14 +16,14 @@ use App\Http\Middleware\SetLocaleFromHeader;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['guest'])->group(function () {
-    Route::post('/signup', RegisterController::class);
-    Route::post('/login', [SessionController::class, 'login']);
+    Route::post('/signup', RegisterController::class)->name('auth.signup');
+    Route::post('/login', [SessionController::class, 'login'])->name('auth.login');
 
     Route::post('/forgot-password', [ResetPasswordController::class, 'sendResetLink']);
     Route::post('/reset-password', [ResetPasswordController::class, 'resetPassword']);
 
-    Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect']);
-    Route::post('/auth/google/callback', [GoogleAuthController::class, 'callback']);
+    Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect'])->name('auth.google.redirect');;
+    Route::post('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
 });
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -51,8 +51,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/quotes/{quote}', [QuoteController::class, 'destroy']);
     Route::get('/quotes/{quote}/view', [QuoteController::class, 'viewQuote']);
 
-    Route::post('/quotes/{quote}/comments', [CommentController::class, 'store']);
-    Route::post('/quotes/{quote}/likes', [LikeController::class, 'toggle']);
+    Route::post('/quotes/{quote}/comments', [CommentController::class, 'store'])->name('quotes.comments.store');
+    Route::post('/quotes/{quote}/likes', [LikeController::class, 'toggle'])->name('quotes.likes.toggle');
 
     Route::get('/users/{user}/notifications', [NotificationController::class, 'index']);
     Route::patch('/notifications/{notification}/read', [NotificationController::class, 'markAsRead']);

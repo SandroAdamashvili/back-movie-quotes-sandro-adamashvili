@@ -11,7 +11,7 @@ test('google redirect returns oauth url', function () {
         ->once()
         ->andReturn('https://accounts.google.com/o/oauth2/auth?fake=1');
 
-    $response = $this->get('/api/auth/google/redirect');
+    $response = $this->get(route('auth.google.redirect'));
 
     $response->assertOk()
         ->assertJson([
@@ -30,7 +30,7 @@ test('google callback creates and logs in user', function () {
         ->once()
         ->andReturn($googleUser);
 
-    $response = $this->postJson('/api/auth/google/callback', [
+    $response = $this->postJson(route('auth.google.callback'), [
         'code' => 'fake-code',
     ]);
 

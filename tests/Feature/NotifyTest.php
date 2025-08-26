@@ -20,7 +20,7 @@ test('a notification is created and broadcasted when a quote is liked', function
     $quote = Quote::factory()->for($movie)->create();
 
     $this->actingAs($liker)
-        ->postJson('/api/quotes/' . $quote->id . '/likes')
+        ->postJson(route('quotes.likes.toggle', $quote))
         ->assertOk();
 
     $this->assertDatabaseHas('notifications', [
@@ -47,7 +47,7 @@ test('a notification is created and broadcasted when a quote is commented', func
     $quote = Quote::factory()->for($movie)->create();
 
     $this->actingAs($commenter)
-        ->postJson('/api/quotes/' . $quote->id . '/comments', [
+        ->postJson(route('quotes.comments.store', $quote), [
             'text' => 'new comment',
         ])
         ->assertCreated();

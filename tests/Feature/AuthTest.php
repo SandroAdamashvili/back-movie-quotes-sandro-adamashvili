@@ -6,7 +6,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
 test('a user is registered', function () {
-    $this->withHeader('Origin', 'http://localhost:3000')->get('/sanctum/csrf-cookie');
+    $this->withHeader('Origin', 'http://localhost:3000')->get(route('sanctum.csrf-cookie'));
 
     $token = csrf_token();
 
@@ -19,7 +19,7 @@ test('a user is registered', function () {
 
     $response = $this->withHeader('Origin', 'http://localhost:3000')
         ->withHeader('X-CSRF-TOKEN', $token)
-        ->postJson('/api/signup', $userData);
+        ->postJson(route('auth.signup'), $userData);
 
     $response->assertOk();
 
@@ -36,12 +36,12 @@ test('a user is logged in', function () {
         'password' => 'password',
     ];
 
-    $this->withHeader('Origin', 'http://localhost:3000')->get('/sanctum/csrf-cookie');
+    $this->withHeader('Origin', 'http://localhost:3000')->get(route('sanctum.csrf-cookie'));
     $token = csrf_token();
 
     $response = $this->withHeader('Origin', 'http://localhost:3000')
         ->withHeader('X-CSRF-TOKEN', $token)
-        ->postJson('/api/login', $userData);
+        ->postJson(route('auth.login'), $userData);
 
     $response->assertOk();
     $this->assertAuthenticatedAs($user);
