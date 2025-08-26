@@ -28,6 +28,6 @@ jobs:
           php artisan key:generate
           npm run build
       - name: Run Laravel tests
-        run: php artisan test
+        run: ./vendor/bin/pest
       - name: Run Laravel Pint
         run: ./vendor/bin/pint --test
