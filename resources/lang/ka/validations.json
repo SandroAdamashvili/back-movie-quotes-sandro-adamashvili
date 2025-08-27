@@ -29,12 +29,22 @@
         "required_director_eng": "რეჟისორი ინგლისურად სავალდებულოა",
         "required_director_geo": "რეჟისორი ქართულად სავალდებულოა",
         "required_desc_eng": "აღწერა ინგლისურად სავალდებულოა",
-        "required_desc_geo": "აღწერა ქართულად სავალდებულოა"
+        "required_desc_geo": "აღწერა ქართულად სავალდებულოა",
+        "required_image": "სურათის ატვირთვა სავალდებულოა",
+        "smaller_than_2mb": "სურათი უნდა იყოს 2MB-ზე ნაკლები",
+        "invalid_file_type": "მხოლოდ JPG, PNG ან WEBP ფაილები დაიშვება"
     },
     "quote": {
         "english_letters_only": "გთხოვთ შეიყვანოთ მხოლოდ ინგლისური ასოები",
         "georgian_letters_only": "გთხოვთ შეიყვანოთ მხოლოდ ქართული ასოები",
         "required_quote_eng": "ციტატა ინგლისურად სავალდებულოა",
-        "required_quote_geo": "ციტატა ქართულად სავალდებულოა"
+        "required_quote_geo": "ციტატა ქართულად სავალდებულოა",
+        "required_image": "სურათის ატვირთვა სავალდებულოა",
+        "smaller_than_2mb": "სურათი უნდა იყოს 2MB-ზე ნაკლები",
+        "invalid_file_type": "მხოლოდ JPG, PNG ან WEBP ფაილები დაიშვება"
+    },
+    "profile": {
+        "smaller_than_2mb": "სურათი უნდა იყოს 2MB-ზე ნაკლები",
+        "invalid_file_type": "მხოლოდ JPG, PNG ან WEBP ფაილები დაიშვება"
     }
 }

@@ -21,6 +21,7 @@
             .container {
                 width: 90% !important;
                 padding: 40px 10px !important;
+                margin: 0 35px;
             }
 
             .btn {
