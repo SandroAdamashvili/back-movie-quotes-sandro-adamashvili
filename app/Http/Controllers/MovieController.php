@@ -61,7 +61,12 @@ class MovieController extends Controller
 
     public function show(Movie $movie, Request $request)
     {
+        if ($movie->user_id !== $request->user()->id) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+
         $movie = Movie::with(['quotes' => fn ($q) => $q->with(['likes'])->latest()->withCount(['likes', 'comments'])])
+            ->withCount('quotes')
             ->findOrFail($movie->id);
 
         return response()->json([
