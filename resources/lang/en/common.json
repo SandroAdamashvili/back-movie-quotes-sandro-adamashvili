@@ -9,5 +9,8 @@
         "notifications": "Notifications",
         "like": "Reacted to your quote",
         "comment": "Commented to your movie quote"
-    }
+    },
+    "error_403": "Sorry, but you don't have permission to access this page",
+    "error_404": "We can't see the page you are looking for",
+    "return_home": "Return home"
 }
