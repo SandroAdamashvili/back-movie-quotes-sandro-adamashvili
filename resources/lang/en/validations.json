@@ -7,6 +7,7 @@
     },
     "email": {
         "required": "Email is required",
+        "min_length": "Input must be at least 3 characters",
         "invalid_email": "Invalid email format"
     },
     "password": {
@@ -24,6 +25,7 @@
         "georgian_letters_only": "Please enter only Georgian letters",
         "required_name_eng": "Name in English is required",
         "required_name_geo": "Name in Georgian is required",
+        "required_genres": "At least one genre is required",
         "required_year": "Year is required",
         "valid_year": "Please enter valid year",
         "required_director_eng": "Director in English is required",

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ResetPasswordRequest;
+use App\Http\Requests\ResetPasswordValidationRequest;
 use App\Http\Requests\SendResetLinkRequest;
 use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
@@ -55,6 +56,22 @@ class ResetPasswordController extends Controller
         return $status === Password::PasswordReset
             ? response()->json(['message' => 'Password reset successfull!'])
             : response()->json(['message' => __($status)], 422);
+    }
+
+    public function validateToken(ResetPasswordValidationRequest $request)
+    {
+        $validated = $request->validated();
+
+        $user = User::where('email', $validated->email)->first();
+
+        $repo = Password::broker()->getRepository();
+        $isValid = $repo->exists($user, $validated->token);
+
+        if (! $isValid) {
+            return response()->json(['valid' => false, 'message' => 'This reset link is invalid or has expired.'], 422);
+        }
+
+        return response()->json(['valid' => true]);
     }
 
     private function validateEmailInput(?User $user): void
