@@ -41,7 +41,14 @@ expect()->extend('toBeOne', function () {
 |
  */
 
-function something()
+function origin(): string
 {
-    // ..
+    return config('app.frontend_url');
+}
+
+function getCsrf(): string
+{
+    test()->withHeader('Origin', origin())->get(route('sanctum.csrf-cookie'));
+
+    return csrf_token();
 }

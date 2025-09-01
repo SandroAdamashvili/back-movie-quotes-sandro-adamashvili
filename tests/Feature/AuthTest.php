@@ -6,9 +6,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
 test('a user is registered', function () {
-    $this->withHeader('Origin', 'http://localhost:3000')->get(route('sanctum.csrf-cookie'));
-
-    $token = csrf_token();
+    $token = getCsrf();
 
     $userData = [
         'name'                  => 'sandro',
@@ -17,7 +15,7 @@ test('a user is registered', function () {
         'password_confirmation' => 'password123',
     ];
 
-    $response = $this->withHeader('Origin', 'http://localhost:3000')
+    $response = $this->withHeader('Origin', origin())
         ->withHeader('X-CSRF-TOKEN', $token)
         ->postJson(route('auth.signup'), $userData);
 
@@ -36,10 +34,9 @@ test('a user is logged in with email', function () {
         'password' => 'password',
     ];
 
-    $this->withHeader('Origin', 'http://localhost:3000')->get(route('sanctum.csrf-cookie'));
-    $token = csrf_token();
+    $token = getCsrf();
 
-    $response = $this->withHeader('Origin', 'http://localhost:3000')
+    $response = $this->withHeader('Origin', origin())
         ->withHeader('X-CSRF-TOKEN', $token)
         ->postJson(route('auth.login'), $userData);
 
@@ -55,10 +52,9 @@ test('a user is logged in with username', function () {
         'password' => 'password',
     ];
 
-    $this->withHeader('Origin', 'http://localhost:3000')->get(route('sanctum.csrf-cookie'));
-    $token = csrf_token();
+    $token = getCsrf();
 
-    $response = $this->withHeader('Origin', 'http://localhost:3000')
+    $response = $this->withHeader('Origin', origin())
         ->withHeader('X-CSRF-TOKEN', $token)
         ->postJson(route('auth.login'), $userData);
 
