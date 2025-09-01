@@ -33,7 +33,7 @@ class QuoteRequest extends FormRequest
             'text'     => ['required', 'array'],
             'text.en'  => ['required', 'string', 'max:1000'],
             'text.ka'  => ['required', 'string', 'max:1000'],
-            'image'    => ['required', 'image', 'max:2048'],
+            'image'    => ['nullable', 'image', 'max:2048'],
         ];
     }
 }

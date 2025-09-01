@@ -117,5 +117,10 @@
         "title": "Something went wrong!",
         "paragraph": "User with this email already exists, please log in with the email from form.",
         "button": "Log in"
+    },
+    "reset_password_expired": {
+        "title": "Link expired!",
+        "paragraph": "This reset link is invalid or has expired",
+        "button": "return to forgot password"
     }
 }

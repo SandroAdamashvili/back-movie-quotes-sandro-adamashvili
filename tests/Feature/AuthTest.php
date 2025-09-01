@@ -6,9 +6,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
 test('a user is registered', function () {
-    $this->withHeader('Origin', 'http://localhost:3000')->get(route('sanctum.csrf-cookie'));
-
-    $token = csrf_token();
+    $token = getCsrf();
 
     $userData = [
         'name'                  => 'sandro',
@@ -17,7 +15,7 @@ test('a user is registered', function () {
         'password_confirmation' => 'password123',
     ];
 
-    $response = $this->withHeader('Origin', 'http://localhost:3000')
+    $response = $this->withHeader('Origin', origin())
         ->withHeader('X-CSRF-TOKEN', $token)
         ->postJson(route('auth.signup'), $userData);
 
@@ -28,7 +26,7 @@ test('a user is registered', function () {
     ]);
 });
 
-test('a user is logged in', function () {
+test('a user is logged in with email', function () {
     $user = User::factory()->create();
 
     $userData = [
@@ -36,10 +34,27 @@ test('a user is logged in', function () {
         'password' => 'password',
     ];
 
-    $this->withHeader('Origin', 'http://localhost:3000')->get(route('sanctum.csrf-cookie'));
-    $token = csrf_token();
+    $token = getCsrf();
 
-    $response = $this->withHeader('Origin', 'http://localhost:3000')
+    $response = $this->withHeader('Origin', origin())
+        ->withHeader('X-CSRF-TOKEN', $token)
+        ->postJson(route('auth.login'), $userData);
+
+    $response->assertOk();
+    $this->assertAuthenticatedAs($user);
+});
+
+test('a user is logged in with username', function () {
+    $user = User::factory()->create();
+
+    $userData = [
+        'email'    => $user->name,
+        'password' => 'password',
+    ];
+
+    $token = getCsrf();
+
+    $response = $this->withHeader('Origin', origin())
         ->withHeader('X-CSRF-TOKEN', $token)
         ->postJson(route('auth.login'), $userData);
 

@@ -11,10 +11,13 @@ class SessionController extends Controller
 {
     public function login(LoginRequest $request)
     {
-        $credentials = $request->only('email', 'password');
+        $loginInput = $request->input('email');
+        $password = $request->input('password');
         $remember = $request->boolean('remember');
 
-        if (! Auth::attempt($credentials, $remember)) {
+        $loginField = filter_var($loginInput, FILTER_VALIDATE_EMAIL) ? 'email' : 'name';
+
+        if (! Auth::attempt([$loginField => $loginInput, 'password' => $password], $remember)) {
             throw ValidationException::withMessages([
                 'email' => "user with these credentials doesn't exist.",
             ]);
