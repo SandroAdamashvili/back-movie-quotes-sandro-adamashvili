@@ -62,10 +62,10 @@ class ResetPasswordController extends Controller
     {
         $validated = $request->validated();
 
-        $user = User::where('email', $validated->email)->first();
+        $user = User::where('email', $validated['email'])->first();
 
         $repo = Password::broker()->getRepository();
-        $isValid = $repo->exists($user, $validated->token);
+        $isValid = $repo->exists($user, $validated['token']);
 
         if (! $isValid) {
             return response()->json(['valid' => false, 'message' => 'This reset link is invalid or has expired.'], 422);
